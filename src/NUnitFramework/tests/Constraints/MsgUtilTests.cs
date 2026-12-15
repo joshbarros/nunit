@@ -92,6 +92,21 @@ namespace NUnit.Framework.Tests.Constraints
             Assert.That(s, Has.Length.EqualTo(20)); // add 3 for leading 0, decimal and trailing d
         }
 
+        [Test, SetCulture("sv-SE")]
+        public static void FormatValue_IntegerUsesInvariantCulture()
+        {
+            Assert.That(MsgUtils.FormatValue(-1), Is.EqualTo("-1"));
+        }
+
+        [Test, SetCulture("de-DE")]
+        public static void FormatValue_NonFiniteDoubleUsesInvariantCulture()
+        {
+            Assert.That(MsgUtils.FormatValue(double.NaN), Is.EqualTo("NaN"));
+            Assert.That(MsgUtils.FormatValue(double.PositiveInfinity), Is.EqualTo("Infinity"));
+            Assert.That(MsgUtils.FormatValue(float.NaN), Is.EqualTo("NaN"));
+            Assert.That(MsgUtils.FormatValue(float.NegativeInfinity), Is.EqualTo("-Infinity"));
+        }
+
         [Test]
         public static void FormatValue_DecimalIsWrittenWithTrailingM()
         {
